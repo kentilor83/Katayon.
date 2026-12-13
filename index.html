@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 تولدت مبارک کتایون 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn',sans-serif; }
+  body {
+    min-height:100vh;
+    background: linear-gradient(135deg,#1a0033 0%,#2d1b4e 25%,#4a1e6f 50%,#2d1b4e 75%,#1a0033 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display:flex; justify-content:center; align-items:center;
+    overflow-x:hidden; position:relative; padding:20px;
+  }
+  @keyframes gradientBG { 0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;} }
+
+  .stars-bg { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+  .star-bg { position:absolute; background:#fff; border-radius:50%; animation: twinkle 3s infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.2;transform:scale(1);} 50%{opacity:1;transform:scale(1.5);} }
+
+  /* ========== نامه‌ها ========== */
+  .stage { position:relative; z-index:10; display:none; }
+  .stage.active { display:block; }
+
+  .envelopes-container {
+    position:relative; width:320px; height:420px;
+    perspective:1500px;
+  }
+  .envelope {
+    position:absolute; width:100%; height:100%;
+    cursor:pointer;
+    transition: all 1.1s cubic-bezier(0.68,-0.55,0.265,1.55);
+    transform-origin: bottom center;
+  }
+  .envelope:nth-child(1) { transform: translateY(0) rotate(-6deg) scale(0.85); z-index:5; }
+  .envelope:nth-child(2) { transform: translateY(-10px) rotate(-3deg) scale(0.92); z-index:6; }
+  .envelope:nth-child(3) { transform: translateY(-20px) rotate(0) scale(1); z-index:7; }
+  .envelope.flown-1 { transform: translate(-500px,-800px) rotate(-45deg) scale(0.3); opacity:0; }
+  .envelope.flown-2 { transform: translate(500px,-900px) rotate(45deg) scale(0.3); opacity:0; }
+  .envelope.flown-3 { transform: translate(0,-1000px) rotate(20deg) scale(0.3); opacity:0; }
+
+  .envelope-body {
+    width:100%; height:100%;
+    background: linear-gradient(135deg,#f8e8d0,#f5d7a8 50%,#e8c48a);
+    border-radius:15px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(255,215,0,.4), inset 0 0 30px rgba(255,255,255,.3);
+    position:relative; overflow:hidden;
+    border:2px solid rgba(255,215,0,.6);
+  }
+  .envelope-flap {
+    position:absolute; top:0; left:0; width:100%; height:55%;
+    background: linear-gradient(180deg,#f0d4a8,#e5c088);
+    clip-path: polygon(0 0,100% 0,50% 100%);
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    z-index:3; border-bottom:2px solid rgba(200,150,80,.5);
+  }
+  .seal {
+    position:absolute; top:48%; left:50%; transform:translate(-50%,-50%);
+    width:70px; height:70px;
+    background: radial-gradient(circle at 30% 30%,#ffd700,#b8860b 70%,#8b6508);
+    border-radius:50%; z-index:4;
+    box-shadow: 0 0 25px rgba(255,215,0,.8), 0 0 50px rgba(255,215,0,.4),
+                inset -3px -3px 10px rgba(0,0,0,.3), inset 3px 3px 10px rgba(255,255,255,.5);
+    display:flex; justify-content:center; align-items:center; font-size:28px;
+    animation: pulseSeal 2s ease-in-out infinite;
+    border:2px solid #ffed9e;
+  }
+  @keyframes pulseSeal {
+    0%,100%{box-shadow:0 0 25px rgba(255,215,0,.8),0 0 50px rgba(255,215,0,.4),inset -3px -3px 10px rgba(0,0,0,.3),inset 3px 3px 10px rgba(255,255,255,.5);}
+    50%{box-shadow:0 0 40px rgba(255,215,0,1),0 0 80px rgba(255,215,0,.7),inset -3px -3px 10px rgba(0,0,0,.3),inset 3px 3px 10px rgba(255,255,255,.5);}
+  }
+  .envelope-lines { position:absolute; bottom:20%; left:50%; transform:translateX(-50%); width:60%; z-index:2; }
+  .envelope-lines span {
+    display:block; height:2px;
+    background: linear-gradient(90deg,transparent,rgba(139,90,43,.5),transparent);
+    margin:8px 0; border-radius:2px;
+  }
+
+  .hint {
+    position:fixed; bottom:40px; left:50%; transform:translateX(-50%);
+    color:#ffd700; font-size:15px; text-align:center;
+    text-shadow: 0 0 15px rgba(255,215,0,.8);
+    animation: hintPulse 2s ease-in-out infinite;
+    z-index:10; font-weight:700; padding:12px 25px;
+    background: rgba(0,0,0,.5); border-radius:30px;
+    border:1px solid rgba(255,215,0,.5); backdrop-filter:blur(10px);
+  }
+  @keyframes hintPulse {
+    0%,100%{opacity:.7;transform:translateX(-50%) scale(1);}
+    50%{opacity:1;transform:translateX(-50%) scale(1.05);}
+  }
+
+  /* ========== صحنه کیک ========== */
+  .cake-stage {
+    text-align:center;
+    padding:20px;
+    max-width:420px;
+    width:100%;
+  }
+  .cake-title {
+    color:#ffd700; font-size:26px; font-weight:900;
+    margin-bottom:15px;
+    text-shadow: 0 0 20px rgba(255,215,0,.8);
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+
+  .cake-subtitle {
+    color:#ff9ecd; font-size:16px; font-weight:700;
+    margin-bottom:30px;
+    text-shadow: 0 0 10px rgba(255,105,180,.6);
+  }
+
+  .cake-scene {
+    position:relative;
+    width:100%;
+    max-width:340px;
+    margin: 0 auto 30px;
+    padding-top:60px;
+  }
+
+  /* شمع‌ها */
+  .candles {
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:25px;
+    z-index:5;
+  }
+  .candle {
+    position:relative;
+    width:14px;
+    height:70px;
+    background: linear-gradient(180deg,#ff4d6d,#c9184a);
+    border-radius:4px;
+    box-shadow: inset -2px 0 3px rgba(0,0,0,.3), inset 2px 0 3px rgba(255,255,255,.4);
+  }
+  .candle::before {
+    content:'';
+    position:absolute;
+    top:-3px; left:50%;
+    transform:translateX(-50%);
+    width:2px; height:8px;
+    background:#333;
+    border-radius:1px;
+  }
+  .candle:nth-child(2) { height:80px; background: linear-gradient(180deg,#ffd700,#b8860b); }
+  .candle:nth-child(3) { height:70px; background: linear-gradient(180deg,#a855f7,#6b21a8); }
+  .candle:nth-child(4) { height:75px; background: linear-gradient(180deg,#00d4ff,#0284c7); }
+
+  .flame {
+    position:absolute;
+    top:-30px; left:50%;
+    transform:translateX(-50%);
+    width:18px; height:30px;
+    background: radial-gradient(ellipse at center bottom,#fff 0%,#ffd700 30%,#ff8c00 70%,#ff4500 100%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.3s ease-in-out infinite alternate;
+    box-shadow: 0 0 20px #ff8c00, 0 0 40px #ff4500, 0 0 60px #ffa500;
+    transition: all 0.6s ease;
+  }
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(3deg); }
+  }
+
+  .flame.out {
+    opacity:0;
+    transform: translateX(-50%) scale(0.1) translateY(-20px);
+  }
+
+  /* دود */
+  .smoke {
+    position:absolute;
+    top:-40px; left:50%;
+    transform:translateX(-50%);
+    width:20px; height:20px;
+    background: rgba(200,200,200,.6);
+    border-radius:50%;
+    filter: blur(4px);
+    animation: smokeUp 2s ease-out forwards;
+  }
+  @keyframes smokeUp {
+    0% { opacity:.8; transform: translate(-50%,0) scale(1); }
+    100% { opacity:0; transform: translate(-50%,-80px) scale(3); }
+  }
+
+  /* کیک */
+  .cake {
+    position:relative;
+    width:240px;
+    margin:0 auto;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,.5));
+  }
+  .cake-layer {
+    width:100%;
+    border-radius:8px;
+    position:relative;
+    box-shadow: inset 0 -10px 20px rgba(0,0,0,.2), inset 0 5px 10px rgba(255,255,255,.3);
+  }
+  .cake-layer-1 {
+    height:70px;
+    background: linear-gradient(180deg,#ffb3d9,#ff69b4 40%,#e91e8c);
+    border-radius:50% 50% 10px 10px / 20% 20% 10px 10px;
+    position:relative;
+    margin-bottom:-5px;
+    z-index:1;
+  }
+  .cake-layer-1::before {
+    content:'';
+    position:absolute;
+    top:-5px; left:0; right:0;
+    height:15px;
+    background: radial-gradient(circle at 20% 100%, #fff 8px, transparent 9px) 0 0/20px 15px repeat-x,
+                radial-gradient(circle at 20% 100%, #fff 8px, transparent 9px) 10px 5px/20px 15px repeat-x;
+  }
+  .cake-layer-2 {
+    height:60px;
+    width:85%;
+    margin:0 auto;
+    background: linear-gradient(180deg,#fff5e0,#ffd700 40%,#daa520);
+    border-radius:50% 50% 8px 8px / 20% 20% 8px 8px;
+    position:relative;
+    z-index:2;
+  }
+  .cake-layer-2::before {
+    content:'';
+    position:absolute;
+    top:-3px; left:0; right:0;
+    height:12px;
+    background: radial-gradient(circle at 20% 100%, #fff 6px, transparent 7px) 0 0/16px 12px repeat-x,
+                radial-gradient(circle at 20% 100%, #fff 6px, transparent 7px) 8px 4px/16px 12px repeat-x;
+  }
+  .cake-layer-3 {
+    height:50px;
+    width:70%;
+    margin:0 auto;
+    background: linear-gradient(180deg,#e0d0ff,#a855f7 40%,#7c3aed);
+    border-radius:50% 50% 6px 6px / 20% 20% 6px 6px;
+    position:relative;
+    z-index:3;
+  }
+  .cake-layer-3::before {
+    content:'';
+    position:absolute;
+    top:-3px; left:0; right:0;
+    height:10px;
+    background: radial-gradient(circle at 20% 100%, #fff 5px, transparent 6px) 0 0/14px 10px repeat-x,
+                radial-gradient(circle at 20% 100%, #fff 5px, transparent 6px) 7px 4px/14px 10px repeat-x;
+  }
+
+  .cake-plate {
+    width:280px;
+    height:20px;
+    margin:5px auto 0;
+    background: linear-gradient(180deg,#e0e0e0,#a0a0a0);
+    border-radius:50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,.5);
+  }
+
+  /* دکمه فوت */
+  .blow-btn {
+    background: linear-gradient(135deg,#ff4d6d,#c9184a);
+    color:#fff;
+    border:2px solid #ffd700;
+    padding:15px 40px;
+    border-radius:50px;
+    font-family:inherit;
+    font-size:17px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow: 0 8px 25px rgba(201,24,74,.6), 0 0 30px rgba(255,215,0,.4);
+    transition: all .3s;
+    animation: pulseBtn 1.5s ease-in-out infinite;
+    display: inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  @keyframes pulseBtn {
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+  }
+  .blow-btn:active { transform:scale(.95); }
+  .blow-btn:disabled { opacity:.5; cursor:not-allowed; animation:none; }
+
+  /* ========== صحنه کادو ========== */
+  .gift-stage {
+    text-align:center;
+    padding:20px;
+    max-width:400px;
+    width:100%;
+  }
+  .gift-title {
+    color:#ffd700; font-size:30px; font-weight:900;
+    margin-bottom:15px;
+    text-shadow: 0 0 25px rgba(255,215,0,.9);
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .gift-subtitle {
+    color:#ff9ecd; font-size:16px; font-weight:700;
+    margin-bottom:40px;
+    text-shadow: 0 0 10px rgba(255,105,180,.6);
+  }
+
+  .gift-box {
+    position:relative;
+    width:220px;
+    height:220px;
+    margin: 0 auto;
+    cursor:pointer;
+    animation: giftFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,.5));
+  }
+  @keyframes giftFloat {
+    0%,100%{transform:translateY(0) rotate(0);}
+    50%{transform:translateY(-15px) rotate(2deg);}
+  }
+  .gift-box.opened { animation: none; }
+
+  .gift-lid {
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:240px;
+    height:60px;
+    background: linear-gradient(180deg,#ff4d6d,#c9184a);
+    border-radius:8px;
+    z-index:3;
+    transition: all 1s cubic-bezier(0.68,-0.55,0.265,1.55);
+    box-shadow: inset 0 -5px 10px rgba(0,0,0,.2), inset 0 5px 10px rgba(255,255,255,.3);
+  }
+  .gift-lid::before {
+    content:'';
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:20px;
+    height:100%;
+    background: linear-gradient(180deg,#ffd700,#daa520);
+  }
+  .gift-lid::after {
+    content:'';
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:80px; height:80px;
+    background: radial-gradient(circle,#ffd700,#daa520);
+    border-radius:50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,.3);
+    z-index:4;
+  }
+  .gift-box.opened .gift-lid {
+    transform: translateX(-50%) translateY(-200px) rotate(-25deg);
+    opacity:0;
+  }
+
+  .gift-body {
+    position:absolute;
+    top:50px; left:50%;
+    transform:translateX(-50%);
+    width:200px;
+    height:170px;
+    background: linear-gradient(180deg,#ff4d6d,#c9184a);
+    border-radius:0 0 8px 8px;
+    z-index:2;
+    box-shadow: inset 0 -10px 20px rgba(0,0,0,.3), inset 0 5px 10px rgba(255,255,255,.3);
+  }
+  .gift-body::before {
+    content:'';
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:20px;
+    height:100%;
+    background: linear-gradient(180deg,#ffd700,#daa520);
+  }
+  .gift-body::after {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:100%;
+    background: linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  }
+
+  /* برق کادو */
+  .gift-glow {
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:280px; height:280px;
+    background: radial-gradient(circle,rgba(255,215,0,.6) 0%,transparent 70%);
+    border-radius:50%;
+    z-index:1;
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.6;}
+    50%{transform:translate(-50%,-50%) scale(1.3);opacity:1;}
+  }
+
+  .tap-hint {
+    position:absolute;
+    bottom:-40px; left:50%;
+    transform:translateX(-50%);
+    color:#ffd700; font-size:14px; font-weight:700;
+    white-space:nowrap;
+    animation: hintPulse 1.5s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(255,215,0,.8);
+  }
+
+  /* ========== کارت پیام نهایی ========== */
+  .message-card {
+    background: linear-gradient(160deg,#fff9f0,#ffeedd 50%,#ffe0c0);
+    border-radius:25px;
+    padding:35px 25px 30px;
+    max-width:400px;
+    width:100%;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,215,0,.6),
+                inset 0 0 40px rgba(255,255,255,.5);
+    border:3px solid rgba(255,215,0,.8);
+    position:relative;
+    animation: cardAppear 1.2s cubic-bezier(0.68,-0.55,0.265,1.55);
+    text-align: center;
+  }
+  @keyframes cardAppear {
+    0%{transform:scale(.3) rotate(-15deg);opacity:0;}
+    100%{transform:scale(1) rotate(0);opacity:1;}
+  }
+
+  .corner {
+    position:absolute; width:40px; height:40px;
+    border:3px solid #ffd700; z-index:2;
+  }
+  .corner.tl { top:10px; right:10px; border-left:none; border-bottom:none; border-radius:0 15px 0 0; }
+  .corner.tr { top:10px; left:10px; border-right:none; border-bottom:none; border-radius:15px 0 0 0; }
+  .corner.bl { bottom:10px; right:10px; border-left:none; border-top:none; border-radius:0 0 15px 0; }
+  .corner.br { bottom:10px; left:10px; border-right:none; border-top:none; border-radius:0 0 0 15px; }
+
+  .card-emoji {
+    font-size:50px;
+    margin-bottom:10px;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+  .card-title {
+    font-size:26px;
+    font-weight:900;
+    background: linear-gradient(135deg,#c9184a,#ff4d6d,#c9184a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom:20px;
+  }
+  .card-message {
+    background: rgba(255,255,255,.7);
+    padding:22px;
+    border-radius:15px;
+    margin-bottom:20px;
+    border:2px dashed rgba(201,24,74,.4);
+    font-size:15px;
+    line-height:2.1;
+    color:#4a1e2f;
+    text-align: justify;
+    font-weight:500;
+  }
+  .card-message .greeting {
+    font-weight:900; font-size:18px; color:#c9184a;
+    display:block; margin-bottom:12px; text-align:center;
+  }
+  .card-signature {
+    display:block;
+    margin-top:18px;
+    padding-top:15px;
+    border-top:2px dashed rgba(201,24,74,.3);
+    font-weight:900;
+    color:#c9184a;
+    font-size:16px;
+    text-align: center;
+  }
+  .card-signature .heart { color:#ff4d6d; }
+
+  /* ========== ستاره‌ها ========== */
+  .falling-star {
+    position:fixed;
+    pointer-events:none;
+    z-index:200;
+    font-size:30px;
+    animation: fall linear forwards;
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+  @keyframes fall {
+    0%{transform:translateY(0) rotate(0) scale(1);opacity:1;}
+    100%{transform:translateY(110vh) rotate(720deg) scale(.3);opacity:0;}
+  }
+
+  .close-btn {
+    position:fixed; top:15px; left:15px;
+    width:45px; height:45px;
+    background: rgba(201,24,74,.9);
+    color:#fff;
+    border:2px solid #ffd700;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+    z-index:150;
+    display:none;
+    justify-content:center; align-items:center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.5);
+    font-weight:bold;
+  }
+  .close-btn.show { display:flex; }
+
+  @media (max-width:380px) {
+    .envelopes-container { width:280px; height:380px; }
+    .card-title, .cake-title, .gift-title { font-size:22px; }
+    .card-message { font-size:13px; }
+    .cake { width:200px; }
+    .gift-box { width:190px; height:190px; }
+    .gift-lid { width:210px; }
+    .gift-body { width:170px; height:150px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- ===== مرحله ۱: نامه‌ها ===== -->
+<div class="stage active" id="stage1">
+  <div class="envelopes-container" id="envelopes">
+    <div class="envelope" onclick="openEnvelope(1)">
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="envelope-lines"><span></span><span></span><span></span></div>
+        <div class="seal"><span>💌</span></div>
+      </div>
+    </div>
+    <div class="envelope" onclick="openEnvelope(2)">
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="envelope-lines"><span></span><span></span><span></span></div>
+        <div class="seal"><span>🎀</span></div>
+      </div>
+    </div>
+    <div class="envelope" onclick="openEnvelope(3)">
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="envelope-lines"><span></span><span></span><span></span></div>
+        <div class="seal"><span>👑</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hint" id="hint">✨ روی نامه بزن تا باز بشه ✨</div>
+
+<!-- ===== مرحله ۲: کیک و شمع ===== -->
+<div class="stage" id="stage2">
+  <div class="cake-stage">
+    <h1 class="cake-title">🎂 حالا نوبت کیکه! 🎂</h1>
+    <p class="cake-subtitle">کتایون جان، چشماتو ببند و یه آرزو کن...<br>بعد کیک رو فوت کن! 🌬️</p>
+    
+    <div class="cake-scene">
+      <div class="candles" id="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+
+      <div class="cake">
+        <div class="cake-layer cake-layer-3"></div>
+        <div class="cake-layer cake-layer-2"></div>
+        <div class="cake-layer cake-layer-1"></div>
+        <div class="cake-plate"></div>
+      </div>
+    </div>
+
+    <button class="blow-btn" id="blowBtn" onclick="blowCandles()">
+      🌬️ فوت کن!
+    </button>
+  </div>
+</div>
+
+<!-- ===== مرحله ۳: کادو ===== -->
+<div class="stage" id="stage3">
+  <div class="gift-stage">
+    <h1 class="gift-title">🎁 کادو 🎁</h1>
+    <p class="gift-subtitle">کتایون جان، این کادو مال توئه...<br>بازش کن! 💝</p>
+
+    <div class="gift-box" id="giftBox" onclick="openGift()">
+      <div class="gift-glow"></div>
+      <div class="gift-body"></div>
+      <div class="gift-lid"></div>
+      <div class="tap-hint">👇 روی کادو بزن</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مرحله ۴: کارت پیام ===== -->
+<div class="stage" id="stage4">
+  <div class="message-card">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div class="card-emoji">🎂👑🎉</div>
+    <h1 class="card-title">تولدت مبارک کتایون جان!</h1>
+
+    <div class="card-message">
+      <span class="greeting">🌟 کتایون عزیزم 🌟</span>
+      امروز روز توئه؛ روزی که دنیا با اومدنت قشنگ‌تر شد!
+      می‌خواستم یه چیزی بهت بگم که از ته قلبم میاد...
+      تو یکی از بهترین آدمایی هستی که توی زندگیم داشتم.
+      مهربونی، صداقت و اون لبخند قشنگت همیشه بهم انرژی می‌ده.
+      امیدوارم امسال پر از لحظه‌های خوش، موفقیت و آرامش باشه.
+      هر جا که هستی، بدون یه نفر همیشه بهت فکر می‌کنه و 
+      برات بهترین‌ها رو می‌خواد. این روزت پر از خنده، شادی و عشق 💖
+      <span class="card-signature">
+        با عشق و احترام<br>
+        از طرف <span class="heart">ابوالفضل</span> ❤️
+      </span>
+    </div>
+  </div>
+</div>
+
+<button class="close-btn" id="closeBtn" onclick="closeAll()">✕</button>
+
+<script>
+  /* ستاره‌های پس‌زمینه */
+  const starsBg = document.getElementById('starsBg');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-bg';
+    const size = Math.random() * 3 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    s.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    starsBg.appendChild(s);
+  }
+
+  let currentEnvelope = 3;
+  const envelopes = document.querySelectorAll('.envelope');
+  const hint = document.getElementById('hint');
+  const closeBtn = document.getElementById('closeBtn');
+
+  /* مرحله ۱: باز کردن نامه‌ها */
+  function openEnvelope(index) {
+    if (index !== currentEnvelope) return;
+    const env = envelopes[index - 1];
+    env.classList.add('flown-' + index);
+    currentEnvelope--;
+    if (currentEnvelope === 0) {
+      hint.style.display = 'none';
+      setTimeout(() => {
+        showStage('stage2');
+        closeBtn.classList.add('show');
+      }, 900);
+    }
+  }
+
+  /* نمایش مرحله */
+  function showStage(stageId) {
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+    document.getElementById(stageId).classList.add('active');
+  }
+
+  /* مرحله ۲: فوت کردن شمع‌ها */
+  function blowCandles() {
+    const flames = document.querySelectorAll('.flame');
+    const btn = document.getElementById('blowBtn');
+    btn.disabled = true;
+    btn.textContent = '✨ آفرین! ✨';
+
+    flames.forEach((flame, i) => {
+      setTimeout(() => {
+        // اضافه کردن دود
+        const smoke = document.createElement('div');
+        smoke.className = 'smoke';
+        flame.parentElement.appendChild(smoke);
+        setTimeout(() => smoke.remove(), 2000);
+        
+        // خاموش کردن شعله
+        flame.classList.add('out');
+      }, i * 250);
+    });
+
+    // بعد از خاموش شدن همه شمع‌ها، بریم به مرحله کادو
+    setTimeout(() => {
+      // چند ستاره جشن
+      for (let i = 0; i < 15; i++) setTimeout(createStar, i * 80);
+      setTimeout(() => showStage('stage3'), 1200);
+    }, flames.length * 250 + 800);
+  }
+
+  /* مرحله ۳: باز کردن کادو */
+  let giftOpened = false;
+  function openGift() {
+    if (giftOpened) return;
+    giftOpened = true;
+    const box = document.getElementById('giftBox');
+    box.classList.add('opened');
+
+    // انفجار ستاره و کاغذرنگی
+    for (let i = 0; i < 40; i++) {
+      setTimeout(createStar, i * 60);
+    }
+
+    // بعد از باز شدن، نمایش پیام
+    setTimeout(() => {
+      showStage('stage4');
+    }, 1500);
+  }
+
+  /* ساخت ستاره */
+  function createStar() {
+    const emojis = ['⭐','🌟','✨','💫','🌠','💖','🎉','🎊'];
+    const colors = ['#ffd700','#ff69b4','#00d4ff','#ff4d6d','#a855f7','#ffed9e','#ff8c00'];
+    const star = document.createElement('div');
+    star.className = 'falling-star';
+    star.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    star.style.left = Math.random()*100 + 'vw';
+    star.style.top = '-50px';
+    star.style.color = colors[Math.floor(Math.random()*colors.length)];
+    star.style.fontSize = (Math.random()*25+20) + 'px';
+    star.style.animationDuration = (Math.random()*2+2) + 's';
+    document.body.appendChild(star);
+    setTimeout(() => star.remove(), 5000);
+  }
+
+  /* دکمه بستن و ریست */
+  function closeAll() {
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+    document.getElementById('stage1').classList.add('active');
+    closeBtn.classList.remove('show');
+    hint.style.display = 'block';
+
+    // ریست نامه‌ها
+    envelopes.forEach(env => env.classList.remove('flown-1','flown-2','flown-3'));
+    currentEnvelope = 3;
+
+    // ریست شمع‌ها
+    document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
+    const btn = document.getElementById('blowBtn');
+    btn.disabled = false;
+    btn.textContent = '🌬️ فوت کن!';
+
+    // ریست کادو
+    giftOpened = false;
+    document.getElementById('giftBox').classList.remove('opened');
+  }
+</script>
+
+</body>
+</html>
